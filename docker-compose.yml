@@ -1,0 +1,47 @@
+services:
+  mybot:
+    build: .
+    container_name: mybot
+    restart: unless-stopped
+    ports:
+      - "703:1029"
+    environment:
+      # 解密密钥：向作者单独索取，填入同目录 .env 的 MYBOT_PROTECT_KEY=xxx
+      MYBOT_PROTECT_KEY: ${MYBOT_PROTECT_KEY:-}
+      ONEBOT_WS_URL: ${ONEBOT_WS_URL:-ws://napcat:3001}
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      SESSION_TTL: ${SESSION_TTL:-86400}
+      SCHEDULER_TICK: ${SCHEDULER_TICK:-5}
+      SCHEDULER_MISFIRE_GRACE: ${SCHEDULER_MISFIRE_GRACE:-300}
+      SCHEDULER_COALESCE: ${SCHEDULER_COALESCE:-true}
+      SCHEDULER_MAX_INSTANCES: ${SCHEDULER_MAX_INSTANCES:-1}
+      DEFAULT_PLATFORM: ${DEFAULT_PLATFORM:-qq}
+      WECHAT_ADAPTER_ENABLED: ${WECHAT_ADAPTER_ENABLED:-false}
+      TZ: Asia/Shanghai
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - napcat
+    networks:
+      - mybot-net
+
+  napcat:
+    image: docker.m.daocloud.io/mlikiowa/napcat-docker:latest
+    container_name: napcat
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+    ports:
+      - "3001:3001"
+      - "6099:6099"
+    volumes:
+      - ./napcat/config:/app/config
+      - ./napcat/data:/app/data
+    networks:
+      - mybot-net
+
+networks:
+  mybot-net:
+    driver: bridge
