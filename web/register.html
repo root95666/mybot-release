@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0f17">
+<title>MyBot 控制台 - 注册</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%235b8cff'/%3E%3Ctext x='50' y='72' font-size='64' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-logo">M</div>
+    <h1><span>MyBot</span> 注册</h1>
+    <div class="sub">注册账号后即可登录使用控制台</div>
+
+    <form id="reg-form" autocomplete="on">
+      <div class="field">
+        <label for="username">用户名</label>
+        <input class="input" id="username" autocomplete="username" placeholder="3-32 位字母数字_" required>
+      </div>
+      <div class="field">
+        <label for="password">密码</label>
+        <input class="input" id="password" type="password" autocomplete="new-password" placeholder="至少 6 位" required>
+      </div>
+      <div class="field">
+        <label for="password2">确认密码</label>
+        <input class="input" id="password2" type="password" autocomplete="new-password" placeholder="再输一次密码" required>
+      </div>
+      <div class="err" id="err"></div>
+      <button class="btn primary" type="submit" id="reg-btn">注 册</button>
+    </form>
+
+    <div class="login-foot" style="margin-top:14px">
+      已有账号？<a href="/login.html" style="color:var(--accent,#5b8cff);text-decoration:none">去登录</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const form = document.getElementById("reg-form");
+const err = document.getElementById("err");
+const btn = document.getElementById("reg-btn");
+
+function showErr(text) {
+  err.textContent = text;
+  err.classList.remove("shake");
+  void err.offsetWidth;
+  err.classList.add("shake");
+}
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  err.textContent = "";
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+  const password2 = document.getElementById("password2").value;
+  if (password !== password2) { showErr("两次密码不一致"); return; }
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> 注册中…';
+  try {
+    const r = await fetch("/api/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password }),
+    });
+    const data = await r.json();
+    if (!r.ok) { showErr(data.detail || "注册失败"); return; }
+    location.href = "/login.html?registered=1";
+  } catch (e) {
+    showErr("网络错误：" + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "注 册";
+  }
+});
+</script>
+</body>
+</html>
