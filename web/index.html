@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0f17">
+<title>MyBot 控制台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%235b8cff'/%3E%3Ctext x='50' y='72' font-size='64' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="layout">
+
+  <!-- ============ 侧边栏 ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="logo">M</span>
+      <span class="brand-name">MyBot</span>
+      <span class="brand-sub" id="brand-ver">v0.6</span>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-label">控制台</div>
+      <a href="#" class="active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>总览</span>
+      </a>
+      <a href="#" data-view="messages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>
+        <span>消息记录</span>
+      </a>
+      <a href="#" data-view="plugins">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>插件管理</span>
+        <span class="nav-count" id="nav-plugin-count">0</span>
+      </a>
+      <a href="#" data-view="commands">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        <span>指令管理</span>
+        <span class="nav-count" id="nav-command-count">0</span>
+      </a>
+      <a href="#" data-view="sandbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2v6L3 7.3a2 2 0 0 0-1 3.5l6 4.2V22M14.5 2v6l6.5-.7a2 2 0 0 1 1 3.5l-6 4.2V22"/><path d="M9.5 8h5"/></svg>
+        <span>调试沙盒</span>
+      </a>
+      <a href="#" data-view="tasks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+        <span>定时任务</span>
+        <span class="nav-count" id="nav-task-count">0</span>
+      </a>
+      <a href="#" data-view="send">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        <span>发送消息</span>
+      </a>
+      <a href="#" data-view="webhooks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 1 0-3-3c0 .24.04.47.09.7L8.04 9.81A3 3 0 1 0 6 15c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-2.08-2.92z"/></svg>
+        <span>Webhook</span>
+        <span class="nav-count" id="nav-webhook-count">0</span>
+      </a>
+      <a href="#" data-view="panels">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="21"/><circle cx="6" cy="6" r=".6" fill="currentColor"/><circle cx="15" cy="15" r="1.2"/></svg>
+        <span>面板对接</span>
+        <span class="nav-count" id="nav-panel-count">0</span>
+      </a>
+      <a href="#" data-view="qq">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3.5 0-6 2.5-6 6 0 1.8.7 3.4 1.9 4.6C6.7 14.8 6 16.4 6 18c0 .8.2 1.5.6 2.1.4.6 1 1 1.7 1.2.4.1.8.2 1.2.2.4 0 .8-.1 1.1-.3.5-.2 1-.3 1.4-.3s.9.1 1.4.3c.3.2.7.3 1.1.3.4 0 .8-.1 1.2-.2.7-.2 1.3-.6 1.7-1.2.4-.6.6-1.3.6-2.1 0-1.6-.7-3.2-1.9-4.4C17.3 12.4 18 10.8 18 9c0-3.5-2.5-6-6-6z"/></svg>
+        <span>QQ 对接</span>
+        <span class="nav-count" id="nav-qq-count">0</span>
+      </a>
+      <a href="#" data-view="image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>图床管理</span>
+      </a>
+      <div class="nav-label" style="margin-top:18px">系统</div>
+      <a href="#" data-view="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>系统设置</span>
+      </a>
+      <a href="#" data-view="stats">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>数据统计</span>
+      </a>
+      <a href="#" data-view="events">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>
+        <span>事件日志</span>
+      </a>
+      <a href="#" data-view="backup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>备份恢复</span>
+      </a>
+      <a href="#" data-view="changelog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+        <span>更新日志</span>
+        <span class="nav-count" id="nav-changelog-count">0</span>
+      </a>
+      <div class="nav-label" style="margin-top:18px" id="god-nav-label" hidden>管理</div>
+      <a href="#" data-view="god" id="nav-god" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 5.2L20 8l-4 4 1 6-5-2.8L7 18l1-6-4-4 5.6-.8L12 2z"/></svg>
+        <span>上帝模式</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="conn-wrap">
+        <span class="dot off" id="conn-dot"></span>
+        <span id="conn-text">未连接</span>
+      </div>
+      <button class="logout-btn" id="btn-logout" title="退出登录">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <!-- ============ 主区域 ============ -->
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="btn-menu" title="菜单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <h1 id="view-title">总览</h1>
+      <span class="sep"></span>
+      <span class="badge"><span class="pulse"></span><span id="clock">--:--:--</span></span>
+    </header>
+
+    <!-- ---------- 总览 ---------- -->
+    <section id="view-dashboard" class="view active">
+      <div class="cards">
+        <div class="card">
+          <div class="card-top"><span class="card-label">运行状态</span><span class="card-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span></div>
+          <div class="card-value" id="st-running">-</div>
+          <div class="card-foot">MyBot 服务进程</div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="card-label">QQ 连接</span><span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span></div>
+          <div class="card-value" id="st-onebot">-</div>
+          <div class="card-foot" id="st-onebot-url">OneBot / NapCat</div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="card-label">已加载插件</span><span class="card-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg></span></div>
+          <div class="card-value" id="st-plugins">-</div>
+          <div class="card-foot">点击左侧查看与管理</div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="card-label">调度器</span><span class="card-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span></div>
+          <div class="card-value" id="st-scheduler">-</div>
+          <div class="card-foot">定时任务引擎</div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="card-label">默认平台</span><span class="card-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span></div>
+          <div class="card-value sm" id="st-platform">-</div>
+          <div class="card-foot">消息发送通道</div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="card-label">消息总数</span><span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span></div>
+          <div class="card-value" id="st-msgs">-</div>
+          <div class="card-foot">本地数据库记录</div>
+        </div>
+      </div>
+
+      <div class="quickbar">
+        <button class="btn primary" data-goto="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>发送消息</button>
+        <button class="btn" data-goto="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>新建定时任务</button>
+        <button class="btn" data-goto="plugins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg>管理插件</button>
+        <button class="btn" data-goto="webhooks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 1 0-3-3"/><circle cx="18" cy="16" r="2.5"/></svg>Webhook</button>
+        <button class="btn" data-goto="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>数据统计</button>
+        <button class="btn" data-goto="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>备份配置</button>
+        <button class="btn" id="btn-reload-quick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg>重载插件</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+            实时事件
+            <span class="spacer"></span>
+            <span class="head-actions">
+              <select class="select" id="feed-level" style="padding:5px 28px 5px 10px;font-size:11.5px">
+                <option value="">全部级别</option>
+                <option value="info">信息</option>
+                <option value="warn">警告</option>
+                <option value="error">错误</option>
+                <option value="audit">审计</option>
+              </select>
+              <button class="btn mini ghost" id="btn-clear-feed">清空</button>
+            </span>
+          </div>
+          <div id="live-feed" class="feed"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.6 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
+            系统信息
+          </div>
+          <div class="info-list" id="sys-info">
+            <div class="info-item"><span class="k">服务版本</span><span class="v mono" id="info-version">-</span></div>
+            <div class="info-item"><span class="k">OneBot 地址</span><span class="v mono" id="info-onebot">-</span></div>
+            <div class="info-item"><span class="k">默认平台</span><span class="v" id="info-platform">-</span></div>
+            <div class="info-item"><span class="k">可用平台</span><span class="v" id="info-platforms">-</span></div>
+            <div class="info-item"><span class="k">实时推送</span><span class="v" id="info-ws">连接中…</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 消息记录 ---------- -->
+    <section id="view-messages" class="view">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          消息记录
+          <span class="spacer"></span>
+          <span class="head-actions">
+            <button class="btn mini ghost" id="btn-refresh-msg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg>刷新</button>
+          </span>
+        </div>
+        <div class="form-row">
+          <div class="field grow"><input class="input" id="msg-keyword" placeholder="搜索内容 / 发送者 / QQ 号…"></div>
+          <select class="select" id="msg-direction" style="width:130px">
+            <option value="">全部方向</option>
+            <option value="in">收到</option>
+            <option value="out">发送</option>
+          </select>
+          <button class="btn primary" id="btn-search-msg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.7" y2="16.7"/></svg>搜索</button>
+        </div>
+        <div id="msg-list" class="table"></div>
+      </div>
+    </section>
+
+    <!-- ---------- 插件管理 ---------- -->
+    <section id="view-plugins" class="view">
+      <div class="view-tabs">
+        <button class="vtab active" data-ptab="local">本地插件</button>
+        <button class="vtab" data-ptab="cloud">云插件 <span class="vtab-dot" id="cloud-update-dot" hidden></span></button>
+      </div>
+
+      <div id="ptab-local">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg></span>
+          插件中心
+          <span class="spacer"></span>
+          <span class="head-actions">
+            <button class="btn mini ghost" id="btn-refresh-plugins">刷新</button>
+            <button class="btn mini" id="btn-reload-plugins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg>重载插件</button>
+            <button class="btn mini primary" id="btn-install-plugin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>上传插件</button>
+          </span>
+        </div>
+        <div class="plugin-toolbar">
+          <div class="field grow"><input class="input" id="plugin-search" placeholder="搜索名称 / 描述 / 分类…"></div>
+          <div class="filter-chips" id="plugin-status-chips">
+            <button class="fchip active" data-status="all">全部</button>
+            <button class="fchip" data-status="on">已启用</button>
+            <button class="fchip" data-status="off">已停用</button>
+          </div>
+          <div class="filter-chips" id="plugin-cat-chips"></div>
+        </div>
+        <div id="plugin-list" class="pgrid"></div>
+      </div>
+      <p class="hint" style="padding:0 4px">提示：支持按名称、描述、分类搜索与筛选；启用 / 停用状态会持久保存；「配置」可修改插件声明的参数；重载插件无需重启服务。</p>
+      </div><!-- /ptab-local -->
+
+      <div id="ptab-cloud" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span>
+            官方云插件
+            <span class="cloud-seal" title="官方签名认证">✓ 官方认证</span>
+            <span class="spacer"></span>
+            <span class="head-actions">
+              <button class="btn mini ghost" id="btn-cloud-sync">检查新品</button>
+              <button class="btn mini primary" id="btn-official-manage" hidden>管理云插件</button>
+            </span>
+          </div>
+          <div class="plugin-toolbar">
+            <div class="field grow"><input class="input" id="cloud-search" placeholder="搜索云插件…"></div>
+          </div>
+          <div id="cloud-source-bar" class="cloud-source-bar"></div>
+          <div id="cloud-list" class="pgrid"></div>
+        </div>
+        <p class="hint" style="padding:4px 4px 0">云插件来自内置官方源，无需配置地址，经官方签名验证后展示。装载时仍会做安全检查；装到本地后与自写插件统一管理。<b>不会自动安装</b>，一切由你点击决定。</p>
+      </div><!-- /ptab-cloud -->
+    </section>
+
+    <!-- ---------- 指令管理 ---------- -->
+    <section id="view-commands" class="view">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
+          指令管理
+          <span class="spacer"></span>
+          <span class="head-actions"><button class="btn mini ghost" id="btn-refresh-commands">刷新</button></span>
+        </div>
+        <div id="command-list" class="command-list"></div>
+      </div>
+      <p class="hint" style="padding:0 4px">这里汇总所有插件声明的指令。可开关、设置别名（逗号分隔）、限定权限级别。未声明指令的插件仍按原有方式工作。</p>
+    </section>
+
+    <!-- ---------- 调试沙盒 ---------- -->
+    <section id="view-sandbox" class="view">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2v6L3 7.3a2 2 0 0 0-1 3.5l6 4.2V22M14.5 2v6l6.5-.7a2 2 0 0 1 1 3.5l-6 4.2V22"/><path d="M9.5 8h5"/></svg></span>
+          调试沙盒
+          <span class="hint" style="font-weight:400">模拟消息走完整插件链路，不会真正发出</span>
+        </div>
+        <div class="form-row">
+          <div class="field" style="width:130px"><label>消息类型</label><select class="select" id="sb-type"><option value="group">群聊</option><option value="private">私聊</option></select></div>
+          <div class="field grow"><label>群号 / 用户号</label><input class="input" id="sb-target" placeholder="群号（群聊）或用户号（私聊）"></div>
+          <div class="field" style="width:120px"><label>身份</label><select class="select" id="sb-role"><option value="member">成员</option><option value="admin">管理员</option><option value="owner">群主</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="field grow"><label>消息内容（以 / 开头会走指令分发）</label><input class="input" id="sb-text" placeholder="例如：/hello 或 你好"></div>
+          <button class="btn primary" id="btn-sandbox-run">运行</button>
+        </div>
+        <div class="sandbox-result" id="sandbox-result">
+          <div class="sb-empty">输入消息并点击「运行」，查看插件会如何响应。</div>
+        </div>
+      </div>
+      <p class="hint" style="padding:0 4px">沙盒会拦截插件的所有发消息/API 调用，只在结果里展示，绝不真正发送。调试期间插件写入的持久化数据仍会保留。</p>
+    </section>
+
+    <!-- ---------- 定时任务 ---------- -->
+    <section id="view-tasks" class="view">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>
+          定时任务
+          <span class="hint" style="font-weight:400">cron 格式：分 时 日 月 周</span>
+        </div>
+        <div class="set-group" style="margin:0 0 18px">
+          <div class="set-group-title">调度器参数
+            <span class="hint" style="font-weight:400">保存后需重启生效 · 控制轮询间隔、补跑宽限、并发上限</span>
+            <button class="btn mini primary" id="btn-sched-save" style="float:right">保存调度参数</button>
+          </div>
+          <div class="set-grid" id="sched-params-grid"></div>
+        </div>
+        <div class="form-row">
+          <div class="field grow"><label>任务名称</label><input class="input" id="task-name" placeholder="例如：每日提醒"></div>
+          <div class="field" style="width:132px"><label>cron 表达式</label><input class="input mono" id="task-cron" value="0 8 * * *"></div>
+          <div class="field" style="width:124px"><label>目标插件</label><input class="input" id="task-plugin" value="echo" list="plugin-datalist"><datalist id="plugin-datalist"></datalist></div>
+          <button class="btn primary" id="btn-add-task"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>添加任务</button>
+        </div>
+        <div class="form-row">
+          <div class="field" style="width:140px"><label>归属 owner</label><input class="input" id="task-owner" placeholder="panel / QQ号"></div>
+          <div class="field" style="width:160px"><label>投递地 target</label><input class="input" id="task-target" placeholder="group:123"></div>
+          <div class="field" style="width:180px"><label>时区 tz（可选）</label><input class="input" id="task-tz" placeholder="Asia/Shanghai" list="tz-datalist"><datalist id="tz-datalist"><option value="Asia/Shanghai"><option value="Asia/Tokyo"><option value="America/New_York"><option value="UTC"></datalist></div>
+          <div class="field grow"><label>快捷模板</label>
+            <select class="select" id="task-template">
+              <option value="">选择模板…</option>
+              <option value="daily">每日提醒（echo）</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row" style="border-bottom:none">
+          <div class="field grow"><label>payload（JSON，插件相关参数）</label><textarea class="textarea mono" id="task-payload" style="min-height:76px" placeholder='{"text":"提醒内容","target":"你的QQ号"}'></textarea></div>
+          <div class="field" style="width:190px">
+            <span class="sub" style="line-height:1.7">时区留空则使用系统全局 TZ（默认 Asia/Shanghai），cron 按该时区解释；投递地仅作记录，实际推送目标写在 payload 中。</span>
+          </div>
+        </div>
+        <div id="task-list" class="table"></div>
+      </div>
+      <p class="hint" style="padding:0 4px">提示：点击「编辑」可修改任务；「运行」立即触发一次；payload 为对应插件所需的 JSON 参数。</p>
+    </section>
+
+    <!-- ---------- 发送消息 ---------- -->
+    <section id="view-send" class="view">
+      <div class="send-layout">
+        <div class="panel" style="margin-bottom:0">
+          <div class="panel-head">
+            <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
+            发送消息
+          </div>
+          <div class="send-area">
+            <div class="row2">
+              <div class="field"><label>消息类型</label>
+                <select class="select" id="send-type"><option value="private">私聊</option><option value="group">群聊</option></select>
+              </div>
+              <div class="field"><label>目标号码</label><input class="input" id="send-target" placeholder="对方 QQ 号 / 群号，仅数字"></div>
+            </div>
+            <div class="field"><label>消息内容</label><textarea class="textarea" id="send-text" placeholder="输入要发送的内容…"></textarea></div>
+            <div class="quick-phrases" id="quick-phrases">
+              <button type="button" data-text="你好，我是 MyBot 🤖">你好，我是 MyBot</button>
+              <button type="button" data-text="收到，稍后处理。">收到，稍后处理</button>
+              <button type="button" data-text="签到提醒：该签到啦！">签到提醒</button>
+              <button type="button" data-text="测试消息">测试消息</button>
+            </div>
+            <div class="send-foot">
+              <button class="btn primary" id="btn-send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>发送消息</button>
+              <span class="count" id="send-count">0 字</span>
+              <span class="send-result" id="send-result"></span>
+            </div>
+          </div>
+        </div>
+        <div class="panel" style="margin-bottom:0">
+          <div class="panel-head"><span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>发送说明</div>
+          <div class="info-list">
+            <div class="info-item"><span class="k">通道</span><span class="v" id="send-platform">-</span></div>
+            <div class="info-item"><span class="k">连接状态</span><span class="v" id="send-conn">-</span></div>
+          </div>
+          <div class="panel-body" style="font-size:12px;color:var(--muted);line-height:1.8">
+            <p>发送前请确认 NapCat / OneBot 已连接（左侧状态灯为绿色）。</p>
+            <p style="margin-top:8px">私聊填写对方 QQ 号，群聊填写群号。所有发送记录会存入消息记录并写入审计日志。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 事件日志 ---------- -->
+    <section id="view-events" class="view">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg></span>
+          历史事件
+          <span class="spacer"></span>
+          <span class="head-actions">
+            <select class="select" id="event-level" style="padding:5px 28px 5px 10px;font-size:11.5px">
+              <option value="">全部级别</option>
+              <option value="info">信息</option>
+              <option value="warn">警告</option>
+              <option value="error">错误</option>
+              <option value="audit">审计</option>
+            </select>
+            <button class="btn mini ghost" id="btn-refresh-events">刷新</button>
+          </span>
+        </div>
+        <div id="event-list" class="table"></div>
+      </div>
+      <p class="hint" style="padding:0 4px">提示：这里显示数据库持久化后的历史事件；「实时事件」在总览页通过 WebSocket 推送，无需刷新。</p>
+    </section>
+
+    <!-- ---------- Webhook ---------- -->
+    <section id="view-webhooks" class="view">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 1 0-3-3c0 .24.04.47.09.7L8.04 9.81A3 3 0 1 0 6 15c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-2.08-2.92z"/></svg></span>
+          入站 Webhook
+          <span class="spacer"></span>
+          <span class="head-actions">
+            <button class="btn mini ghost" id="btn-refresh-wh">刷新</button>
+            <button class="btn mini primary" id="btn-add-wh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>新建</button>
+          </span>
+        </div>
+        <div id="wh-list" class="plist"></div>
+      </div>
+      <p class="hint" style="padding:0 4px">外部系统向 <code class="mono">POST /hook/&lt;token&gt;</code> 发送 JSON，机器人按模板渲染后转发到指定群/私聊。token 与可选 HMAC 签名用于鉴权，机器人不主动连接任何外部服务。</p>
+    </section>
+
+    <!-- ---------- 面板对接 ---------- -->
+    <section id="view-panels" class="view">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="21"/><circle cx="6" cy="6" r=".6" fill="currentColor"/><circle cx="15" cy="15" r="1.2"/></svg></span>
+          定时任务面板
+          <span class="spacer"></span>
+          <span class="head-actions">
+            <button class="btn mini ghost" id="btn-refresh-panels">刷新</button>
+            <button class="btn mini ghost" id="btn-alloc-ck">CK 分配</button>
+            <button class="btn mini primary" id="btn-add-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>添加连接</button>
+          </span>
+        </div>
+        <div id="panel-list" class="plist"></div>
+      </div>
+      <div id="panel-detail" style="margin-top:20px"></div>
+      <p class="hint" style="padding:0 4px">支持青龙面板与呆呆面板。凭据仅保存在服务端并脱敏展示；只有在你点击测试或操作时，机器人<b>才会向你填写的地址发起请求</b>，不会主动外联。面板地址请填可访问的地址（如 <code class="mono">http://127.0.0.1:5700</code>）。</p>
+    </section>
+
+    <!-- ---------- QQ 对接 ---------- -->
+    <section id="view-qq" class="view">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3.5 0-6 2.5-6 6 0 1.8.7 3.4 1.9 4.6C6.7 14.8 6 16.4 6 18c0 .8.2 1.5.6 2.1.4.6 1 1 1.7 1.2.4.1.8.2 1.2.2.4 0 .8-.1 1.1-.3.5-.2 1-.3 1.4-.3s.9.1 1.4.3c.3.2.7.3 1.1.3.4 0 .8-.1 1.2-.2.7-.2 1.3-.6 1.7-1.2.4-.6.6-1.3.6-2.1 0-1.6-.7-3.2-1.9-4.4C17.3 12.4 18 10.8 18 9c0-3.5-2.5-6-6-6z"/></svg></span>
+          QQ 对接
+          <span class="spacer"></span>
+          <span class="head-actions">
+            <button class="btn mini ghost" id="btn-refresh-qq">刷新</button>
+            <button class="btn mini primary" id="btn-add-qq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>添加连接</button>
+          </span>
+        </div>
+        <div class="plist" id="qq-status-bar" style="padding:12px 16px;margin-bottom:8px"></div>
+        <div id="qq-list" class="plist"></div>
+      </div>
+      <p class="hint" style="padding:0 4px">MyBot 不内置 QQ 协议端，需外接 NapCat / go-cqhttp 等 OneBot 11 实现。<b>正向 WS</b>：填协议端的 WS 地址，由机器人主动连接；<b>反向 WS</b>：在协议端把上报地址设为 <code class="mono">ws://你的服务地址/qq/receive</code>，由协议端连入。令牌仅存服务端并脱敏；保存后<b>立即热生效，无需重启</b>。多个 QQ 号可各建一条连接，用「设默认」指定主号，管理员 QQ 号用 <code class="mono">&amp;</code> 分隔。</p>
+    </section>
+
+    <!-- ---------- 图床管理 ---------- -->
+    <section id="view-image" class="view">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+          图床管理
+          <span class="spacer"></span>
+          <span class="head-actions">
+            <button class="btn mini ghost" id="btn-image-refresh">刷新</button>
+            <button class="btn mini ghost" id="btn-image-url">URL 转存</button>
+            <button class="btn mini primary" id="btn-image-upload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>上传图片</button>
+          </span>
+        </div>
+        <div class="plist" id="image-info-bar" style="padding:12px 16px;margin-bottom:8px"></div>
+        <input type="file" id="image-file" accept="image/*" hidden>
+        <div id="image-list" class="plist"></div>
+      </div>
+      <p class="hint" style="padding:0 4px">图床把图片转成公网可访问 URL，供插件发图、二维码、清单图使用。<b>本地图床</b>零配置、自动去重（MD5）、校验图片真实格式；外链前缀可在「系统设置 → 图床」里填你的公网地址（如 <code class="mono">http://你的IP:703</code>），留空则用当前访问域名。也可切换为对接<b>兰空图床 lsky-pro</b>。插件里用 <code class="mono">await ctx.upload_image(bytes)</code> 上传、<code class="mono">await ctx.reply_image(event, url)</code> 发图。</p>
+    </section>
+
+    <!-- ---------- 系统设置 ---------- -->
+    <section id="view-settings" class="view">
+      <div class="panel-head">
+        <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+        <span class="ph-title">系统设置</span>
+        <span class="spacer"></span>
+        <button class="btn primary" id="btn-settings-save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>保存设置</button>
+      </div>
+      <p class="hint" style="padding:0 4px">所有配置都在这里填写，<b>保存在数据目录里，不用改任何配置文件</b>。大部分保存后<b>立即生效</b>；标注「需重启」的项保存后会提示，重启服务后生效。令牌类只存服务端、不回显，留空或保持掩码表示不修改。</p>
+      <div id="settings-body"><div class="loading">加载中…</div></div>
+    </section>
+
+    <!-- ---------- 数据统计 ---------- -->
+    <section id="view-stats" class="view">
+      <div class="form-row" style="border-bottom:none">
+        <div class="field" style="width:150px"><label>统计范围</label>
+          <select class="select" id="stats-days">
+            <option value="7">最近 7 天</option>
+            <option value="14">最近 14 天</option>
+            <option value="30">最近 30 天</option>
+          </select>
+        </div>
+        <span class="hint" id="stats-meta" style="align-self:flex-end;padding-bottom:9px"></span>
+        <span class="spacer"></span>
+        <button class="btn mini ghost" id="btn-refresh-stats" style="align-self:flex-end;margin-bottom:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg>刷新</button>
+      </div>
+
+      <div class="stat-cards" id="stat-cards"></div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+            消息趋势
+            <span class="spacer"></span>
+            <span class="legend"><i class="lg in"></i>收到 <i class="lg out"></i>发送</span>
+          </div>
+          <div id="chart-trend" class="chart-box"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.2 15c.7-1.2 1-2.5.7-3.9-.6-2-3.5-3.1-5.2-1.6L14 11.5c.1.3.1.6.1.9s0 .6-.1.9l2.7 2c1.7 1.5 4.6.4 5.2-1.6.3-1.4 0-2.7-.7-3.9z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            事件级别分布
+          </div>
+          <div id="chart-levels" class="chart-box"></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:20px">
+        <div class="panel-head">
+          <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          活跃用户 TOP 5
+        </div>
+        <div id="top-users" class="table"></div>
+      </div>
+      <p class="hint" style="padding:0 4px">提示：全部统计在本地数据库内聚合，只返回小体积结果；不上传、不连接任何外部服务。</p>
+    </section>
+
+    <!-- ---------- 备份恢复 ---------- -->
+    <section id="view-backup" class="view">
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+            导出备份
+          </div>
+          <div class="panel-body">
+            <p style="font-size:12.5px;color:var(--text-2);line-height:1.8;margin-bottom:16px">
+              将当前所有<b>配置类</b>数据打包为一个 JSON 文件下载：插件开关与配置、定时任务、Webhook 规则、插件持久化数据。<br>
+              <span style="color:var(--muted)">消息记录与事件日志属于运行数据，不包含在备份内。</span>
+            </p>
+            <div class="backup-preview" id="backup-preview">点击按钮生成配置快照预览</div>
+            <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+              <button class="btn primary" id="btn-preview-backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.7" y2="16.7"/></svg>生成预览</button>
+              <button class="btn" id="btn-download-backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>下载备份文件</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+            恢复配置
+          </div>
+          <div class="panel-body">
+            <p style="font-size:12.5px;color:var(--text-2);line-height:1.8;margin-bottom:16px">
+              选择此前导出的备份文件恢复配置。<b>恢复模式</b>：<br>
+              <span class="tag blue" style="display:inline-block;margin:4px 0">合并 merge</span> 覆盖同名项，保留其余现有配置（推荐）<br>
+              <span class="tag red" style="display:inline-block;margin:4px 0">替换 replace</span> 清空后写入，快照中没有的配置将丢失
+            </p>
+            <div class="field">
+              <label>备份文件（.json）</label>
+              <input class="input" type="file" id="restore-file" accept=".json,application/json">
+            </div>
+            <div class="field" style="margin-top:12px">
+              <label>恢复模式</label>
+              <select class="select" id="restore-mode">
+                <option value="merge">合并 merge（保留现有）</option>
+                <option value="replace">替换 replace（清空后写入）</option>
+              </select>
+            </div>
+            <div id="restore-preview" class="backup-preview" style="margin-top:12px">选择文件后显示内容摘要</div>
+            <button class="btn primary" id="btn-restore" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg>开始恢复</button>
+          </div>
+        </div>
+      </div>
+      <p class="hint" style="padding:0 4px">安全提示：恢复会覆盖现有配置并写入审计日志；替换模式不可逆，操作前请先导出一份当前备份。所有操作均在本地完成。</p>
+    </section>
+
+    <!-- ---------- 更新日志 ---------- -->
+    <section id="view-changelog" class="view">
+      <div id="changelog-banner"></div>
+      <div id="changelog-timeline" class="changelog-timeline"></div>
+      <p class="hint" style="padding:8px 4px 0">版本递增规则：小修 +0.0.1 / 功能增改 +0.1.0 / 大改 +1.0.0。此处记录本地版本演进，不联网检查更新。</p>
+    </section>
+
+    <!-- ============ 上帝模式（仅官方管理员） ============ -->
+    <section id="view-god" class="view">
+      <div class="god-banner">
+        <div class="god-badge">神</div>
+        <div>
+          <h2 style="margin:0">上帝模式</h2>
+          <p class="hint" style="margin:2px 0 0">仅官方总管理员可见：用户管理、插件风控、全局审计与数据看板</p>
+        </div>
+        <span class="god-instance mono" id="god-instance"></span>
+      </div>
+      <div class="view-tabs" id="god-tabs">
+        <button class="vtab active" data-gtab="overview">概览</button>
+        <button class="vtab" data-gtab="users">用户管理</button>
+        <button class="vtab" data-gtab="uploads">插件风控</button>
+        <button class="vtab" data-gtab="audit">操作审计</button>
+        <button class="vtab" data-gtab="dashboard">数据看板</button>
+        <button class="vtab" data-gtab="cloud">云插件发布</button>
+      </div>
+
+      <div id="god-overview" class="gtab-pane"></div>
+      <div id="god-users" class="gtab-pane" hidden></div>
+      <div id="god-uploads" class="gtab-pane" hidden></div>
+      <div id="god-audit" class="gtab-pane" hidden></div>
+      <div id="god-dashboard" class="gtab-pane" hidden></div>
+      <div id="god-cloud" class="gtab-pane" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">官方云插件发布管理</div>
+            <span class="head-actions">
+              <button class="btn mini primary" id="god-cloud-manage">打开草稿箱 / 发布</button>
+            </span>
+          </div>
+          <p class="hint" style="padding:10px 4px 0">上传插件到草稿箱 → 安全检查 → 官方签名生成索引 → 推到云商店。发布后朋友端可装载。此处操作仅官方管理员可用。</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Modal 与 Toast 挂载点 -->
+<div class="modal-overlay" id="modal-overlay"></div>
+<div class="toast-stack" id="toast-stack"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
