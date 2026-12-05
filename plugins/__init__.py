@@ -1,0 +1,1 @@
+"""MyBot plugins package."""
