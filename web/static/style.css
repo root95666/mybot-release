@@ -1960,3 +1960,16 @@ html[data-theme="aurora"] .btn.danger {
   box-shadow: 0 6px 18px rgba(124,58,237,.28) !important;
 }
 html[data-theme="aurora"] .topbar-action svg { color: #7c3aed !important; }
+
+/* 插件卡片操作区统一两行布局：按钮有无都保持相同行数/高度，卡片整齐 */
+.pcard-actions { display: flex !important; flex-direction: column; gap: 6px; width: 100%; }
+.pcard-act-row {
+  display: flex; align-items: center; gap: 5px;
+  min-height: 26px; width: 100%;
+}
+.pcard-act-row .btn { flex: 1 1 0; min-width: 0; padding-left: 4px; padding-right: 4px; text-align: center; }
+.pcard-act-row .switch { flex: 0 0 auto; margin-left: auto; }
+/* 空行也占高度：第一行若无可配置按钮，用占位保持两行 */
+.pcard-act-row:first-child:empty::after {
+  content: ""; display: block; height: 26px;
+}
