@@ -1435,15 +1435,20 @@ body::before {
   .cl-card::before, .panel::before { height: 2px; }
 }
 
-/* 重启服务：危险按钮 + 等待遮罩 */
+/* 重启服务：与主按钮同款蓝青玻璃，仅用细红描边暗示危险，避免粉色割裂 */
 .btn.danger {
-  background: linear-gradient(135deg, rgba(255,122,148,.9), rgba(255,90,120,.8));
-  border-color: rgba(255,122,148,.5);
-  color: #1a0810;
+  background: var(--grad);
+  border-color: transparent;
+  color: #061021;
   font-weight: 700;
-  box-shadow: 0 4px 16px rgba(255,122,148,.28), inset 0 1px 0 rgba(255,255,255,.35);
+  box-shadow: 0 4px 18px rgba(110,168,255,.32), inset 0 1px 0 rgba(255,255,255,.5),
+              0 0 0 1px rgba(255,122,148,.45);
 }
-.btn.danger:hover { background: linear-gradient(135deg, rgba(255,145,168,.95), rgba(255,105,135,.9)); }
+.btn.danger:hover {
+  background: linear-gradient(135deg, #84b6ff 0%, #6ae4ff 100%);
+  box-shadow: 0 6px 24px rgba(110,168,255,.45), inset 0 1px 0 rgba(255,255,255,.6),
+              0 0 0 1px rgba(255,122,148,.6);
+}
 .btn.danger:disabled { opacity: .6; cursor: not-allowed; }
 .restart-wait-tip {
   position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
@@ -1482,3 +1487,114 @@ body::before {
   .topbar-action span { display: none; }
   .topbar-action { padding: 7px 9px; }
 }
+
+/* ============================================================
+   四套可切换主题 — 同一套液态玻璃材质，仅换配色参数
+   通过 html[data-theme] 驱动；白色高光保持不变（玻璃物理正确）。
+   ============================================================ */
+html[data-theme="calm"],
+html[data-theme="crisp"],
+html[data-theme="neon"],
+html[data-theme="mint"] { color-scheme: dark; }
+
+/* ① 克制蓝（默认） */
+html[data-theme="calm"] {
+  --bg:#070b14; --bg-elev:#0c1220;
+  --accent:#6ea8ff; --accent-2:#4fd8ff; --accent-soft:rgba(110,168,255,.14);
+  --grad:linear-gradient(135deg,#6ea8ff,#4fd8ff);
+  --green:#4ade9b; --red:#ff7a94; --amber:#fbcf6a; --purple:#b69cff; --cyan:#4fd8ff;
+  --panel:rgba(18,26,43,.66); --panel-2:rgba(26,36,58,.62); --panel-3:rgba(38,51,79,.7);
+  --line:rgba(120,150,210,.2); --line-soft:rgba(160,190,240,.07);
+  --text:#eaf1ff; --text-2:#b7c6e0; --muted:#8595b3; --faint:#5c6d8c;
+  --glass-bg:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 48%,rgba(255,255,255,.07));
+  --glass-blur:blur(28px) saturate(175%);
+  --glass-border:1px solid rgba(255,255,255,.20);
+  --glass-inner:inset 0 1px 0 rgba(255,255,255,.40),inset 0 -1px 0 rgba(255,255,255,.09),
+                inset 1px 0 0 rgba(255,255,255,.14),inset -1px 0 0 rgba(255,255,255,.07);
+  --glass-shadow:0 24px 64px rgba(0,0,0,.5),0 0 48px rgba(79,216,255,.07);
+  --orb1:rgba(95,120,255,.28); --orb2:rgba(95,224,255,.18); --orb3:rgba(168,120,255,.20);
+  --grid-line:rgba(140,175,235,.045); --refl:rgba(255,255,255,.15);
+}
+/* ② 通透白 */
+html[data-theme="crisp"] {
+  --bg:#0e1420; --bg-elev:#141c2b;
+  --accent:#8ab4ff; --accent-2:#7ee8ff; --accent-soft:rgba(138,180,255,.18);
+  --grad:linear-gradient(135deg,#8ab4ff,#7ee8ff);
+  --green:#5ee0a5; --red:#ff90a8; --amber:#fbd68a; --purple:#c9aeff; --cyan:#7ee8ff;
+  --panel:rgba(32,44,68,.6); --panel-2:rgba(42,56,84,.6); --panel-3:rgba(54,70,102,.68);
+  --line:rgba(160,195,255,.24); --line-soft:rgba(190,215,255,.1);
+  --text:#f2f6ff; --text-2:#b6c6e2; --muted:#93a4c2; --faint:#7486a8;
+  --glass-bg:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.06) 48%,rgba(255,255,255,.14));
+  --glass-blur:blur(36px) saturate(190%);
+  --glass-border:1px solid rgba(255,255,255,.30);
+  --glass-inner:inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(255,255,255,.14),
+                inset 1px 0 0 rgba(255,255,255,.22),inset -1px 0 0 rgba(255,255,255,.1);
+  --glass-shadow:0 24px 64px rgba(0,0,0,.45),0 0 56px rgba(126,232,255,.1);
+  --orb1:rgba(120,160,255,.36); --orb2:rgba(126,232,255,.30); --orb3:rgba(201,174,255,.28);
+  --grid-line:rgba(160,195,255,.05); --refl:rgba(255,255,255,.26);
+}
+/* ③ 霓虹赛博 */
+html[data-theme="neon"] {
+  --bg:#05060c; --bg-elev:#090b16;
+  --accent:#7b5cff; --accent-2:#00f0ff; --accent-soft:rgba(0,240,255,.16);
+  --grad:linear-gradient(135deg,#7b5cff,#00f0ff);
+  --green:#00ffa3; --red:#ff4fd8; --amber:#ffd166; --purple:#ff4fd8; --cyan:#00f0ff;
+  --panel:rgba(16,20,38,.66); --panel-2:rgba(24,28,52,.64); --panel-3:rgba(34,40,70,.72);
+  --line:rgba(120,220,255,.22); --line-soft:rgba(0,240,255,.08);
+  --text:#eef4ff; --text-2:#a8b8dd; --muted:#8494bb; --faint:#66759c;
+  --glass-bg:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 48%,rgba(255,255,255,.05));
+  --glass-blur:blur(24px) saturate(200%);
+  --glass-border:1px solid rgba(120,220,255,.28);
+  --glass-inner:inset 0 1px 0 rgba(180,240,255,.34),inset 0 -1px 0 rgba(255,255,255,.07),
+                inset 1px 0 0 rgba(130,230,255,.16),inset -1px 0 0 rgba(255,255,255,.05);
+  --glass-shadow:0 24px 64px rgba(0,0,0,.55),0 0 40px rgba(0,240,255,.12);
+  --orb1:rgba(0,240,255,.30); --orb2:rgba(123,92,255,.34); --orb3:rgba(255,79,216,.24);
+  --grid-line:rgba(0,240,255,.075); --refl:rgba(130,230,255,.20);
+}
+/* ④ 极夜青 */
+html[data-theme="mint"] {
+  --bg:#050d0c; --bg-elev:#091816;
+  --accent:#4fd8ff; --accent-2:#3fe0c0; --accent-soft:rgba(63,224,192,.14);
+  --grad:linear-gradient(135deg,#4fd8ff,#3fe0c0);
+  --green:#3fe0a0; --red:#ff7a94; --amber:#fbd68a; --purple:#7ef0c8; --cyan:#3fe0c0;
+  --panel:rgba(14,32,29,.66); --panel-2:rgba(20,42,38,.64); --panel-3:rgba(28,54,49,.72);
+  --line:rgba(180,240,225,.2); --line-soft:rgba(120,220,200,.07);
+  --text:#e6f5f0; --text-2:#a3c4bb; --muted:#86a99f; --faint:#658a80;
+  --glass-bg:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 48%,rgba(255,255,255,.06));
+  --glass-blur:blur(30px) saturate(165%);
+  --glass-border:1px solid rgba(180,240,225,.22);
+  --glass-inner:inset 0 1px 0 rgba(220,255,245,.36),inset 0 -1px 0 rgba(255,255,255,.08),
+                inset 1px 0 0 rgba(180,240,225,.12),inset -1px 0 0 rgba(255,255,255,.05);
+  --glass-shadow:0 24px 64px rgba(0,0,0,.5),0 0 44px rgba(63,224,192,.08);
+  --orb1:rgba(63,224,192,.26); --orb2:rgba(79,216,255,.20); --orb3:rgba(126,240,200,.18);
+  --grid-line:rgba(120,220,200,.055); --refl:rgba(180,240,225,.16);
+}
+
+/* 背景光斑 + 网格：改为引用主题变量 */
+body::before {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+}
+body::after {
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 46% 38% at 8% -4%, var(--orb1), transparent 62%),
+    radial-gradient(ellipse 42% 34% at 100% 4%, var(--orb2), transparent 58%),
+    radial-gradient(ellipse 40% 32% at 50% 108%, var(--orb3), transparent 60%);
+  animation: orbShift 24s ease-in-out infinite alternate;
+}
+@keyframes orbShift { to { transform:translate(2%,1%) scale(1.06); } }
+
+/* 主题选择弹窗里的色卡 */
+.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.theme-card{padding:12px;border-radius:12px;cursor:pointer;text-align:left;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:var(--text);
+  transition:all .18s var(--ease)}
+.theme-card:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
+.theme-card.on{border-color:var(--accent-2);box-shadow:0 0 0 1px var(--accent-2),0 0 18px var(--accent-soft)}
+.theme-card .tc-top{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:9px}
+.theme-card .tc-sw{display:flex;gap:4px}
+.theme-card .tc-sw i{width:14px;height:14px;border-radius:5px;display:block;border:1px solid rgba(255,255,255,.25)}
+.theme-card .tc-desc{font-size:10.5px;color:var(--muted);line-height:1.5}
+@media(max-width:640px){.theme-grid{grid-template-columns:1fr}}
