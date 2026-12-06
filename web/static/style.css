@@ -1862,3 +1862,101 @@ html[data-theme="aurora"] .pcard-author,
 html[data-theme="aurora"] .sub { color:#5f5885 !important; }
 html[data-theme="aurora"] .hint { color:#5f5885 !important; }
 html[data-theme="aurora"] .login-card h1 span { background:var(--grad) !important; -webkit-background-clip:text !important; background-clip:text !important; color:transparent !important; }
+
+/* ============================================================
+   圆润立体卡片增强 — 更大圆角 + 多层柔和阴影 + 顶部高光
+   让卡片像"浮起的果冻"，所有主题通用。
+   ============================================================ */
+:root {
+  --r-sm: 12px;
+  --r:    20px;
+  --r-lg: 26px;
+  /* 立体阴影：接触影 + 弥散影 + 环境光晕 */
+  --elev-shadow:
+    0 2px 4px rgba(0,0,0,.14),
+    0 10px 24px rgba(0,0,0,.20),
+    0 28px 60px rgba(0,0,0,.18),
+    0 0 0 1px rgba(255,255,255,.025) inset;
+  --elev-shadow-hover:
+    0 4px 8px rgba(0,0,0,.16),
+    0 16px 36px rgba(0,0,0,.26),
+    0 40px 80px rgba(0,0,0,.22),
+    0 0 0 1px rgba(255,255,255,.04) inset;
+}
+
+/* 主要卡片统一放大圆角 + 立体阴影 */
+.panel, .card, .stat-card, .pcard, .set-group, .cl-card,
+.changelog-banner, .box, .mini, .modal, .login-card,
+.ipv, .code-view, .backup-preview, .sandbox-result {
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--glass-inner), var(--elev-shadow) !important;
+}
+.card, .stat-card, .pcard, .mini {
+  border-radius: var(--r) !important;
+  transition: transform .22s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease) !important;
+}
+.card:hover, .stat-card:hover, .pcard:hover, .mini:hover {
+  transform: translateY(-4px) scale(1.008) !important;
+  box-shadow: var(--glass-inner), var(--elev-shadow-hover) !important;
+}
+
+/* 顶部高光：模拟光从上方打在圆润表面上 */
+.card::after, .stat-card::after, .pcard::after {
+  content: ""; position: absolute; top: 0; left: 8%; right: 8%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent);
+  pointer-events: none; z-index: 2; border-radius: 999px;
+}
+
+/* 按钮/标签/输入也圆润一点 */
+.btn, .input, .select, .textarea, .tag, .badge, .fchip,
+.pcard-cat, .pcard-status, .pcard-ver, .clock {
+  border-radius: 999px !important;
+}
+.btn.primary, .btn.danger { border-radius: 12px !important; }
+.pcard-icon { border-radius: 14px !important; }
+
+/* 极光浅色：立体阴影用紫调，避免黑影显脏 */
+html[data-theme="aurora"] .panel,
+html[data-theme="aurora"] .card,
+html[data-theme="aurora"] .stat-card,
+html[data-theme="aurora"] .pcard,
+html[data-theme="aurora"] .mini,
+html[data-theme="aurora"] .box,
+html[data-theme="aurora"] .set-group,
+html[data-theme="aurora"] .cl-card {
+  box-shadow:
+    var(--glass-inner),
+    0 2px 6px rgba(91,33,182,.08),
+    0 12px 30px rgba(91,33,182,.12),
+    0 32px 64px rgba(91,33,182,.08) !important;
+}
+html[data-theme="aurora"] .card::after,
+html[data-theme="aurora"] .stat-card::after,
+html[data-theme="aurora"] .pcard::after {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.95), transparent);
+}
+
+/* 修正：操作按钮保持中等圆角，不要全变胶囊（只有标签/徽章用胶囊） */
+.btn, .input, .select, .textarea {
+  border-radius: 11px !important;
+}
+.tag, .badge, .fchip, .pcard-cat, .pcard-status, .pcard-ver, .clock,
+.set-restart, .set-live, .cl-tag {
+  border-radius: 999px !important;
+}
+
+/* 极光：修复快捷按钮深底深字（浅色主题下按钮应白底深字） */
+html[data-theme="aurora"] .btn,
+html[data-theme="aurora"] .topbar-action {
+  background: rgba(255,255,255,.72) !important;
+  border: 1px solid rgba(91,33,182,.18) !important;
+  color: #4b4470 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 2px 8px rgba(91,33,182,.08) !important;
+}
+html[data-theme="aurora"] .btn:hover { background: rgba(255,255,255,.9) !important; border-color: rgba(124,58,237,.35) !important; }
+html[data-theme="aurora"] .btn.primary,
+html[data-theme="aurora"] .btn.danger {
+  background: var(--grad) !important; color: #fff !important; border-color: transparent !important;
+  box-shadow: 0 6px 18px rgba(124,58,237,.28) !important;
+}
+html[data-theme="aurora"] .topbar-action svg { color: #7c3aed !important; }
