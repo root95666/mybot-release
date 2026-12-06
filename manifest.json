@@ -208,11 +208,11 @@
         "plugins/welcome.py": "1dcadc2c9fa92db99c451371ce58d5cfac14e45bce0d7f1ce66126bdfb2bf97b"
       },
       "web": {
-        "web/index.html": "4338c7fe3f6b2a0c207d4d09248466f157d1c7fe8f58ce953a2f9ee640bf1d9e",
-        "web/register.html": "55bf210ed27a1bc1b5e11d3f58cc8f0794f3ce8ad9c03869a101db28b379711a",
-        "web/login.html": "67386f3d30b6adff32e98b0685a8e50fdf89ddb6db5a7fd042f9dac1984e5010",
-        "web/static/app.js": "afb4b71ad13a02737e61f84d749a93382bc52c2fbad4e18b2b2efa3781607ec1",
-        "web/static/style.css": "01b988582364332acc6d5d09d7acb11b7860d891b7fb6f3a2828a4030e0c0682"
+        "web/index.html": "8833db9e7e59bebaf05aa69c1267c8d26e7db97dd3591dd539787d726e2c3ad7",
+        "web/register.html": "559d618874941b24877395ed2f0811918083089c7990e1bdac95fae0eb5da2c5",
+        "web/login.html": "61f1df87c8138435f2de2c0680924f09995353cda48b742178fa528d1446d55e",
+        "web/static/app.js": "f5e8bb9b7e3defe35c0912449e84152074eed68e7492260d8282adcc63951107",
+        "web/static/style.css": "0d0ee4474d1d6251f4821710e43f3f4baf91355818419267a480aaa145483138"
       }
     },
     "core_plain": {
@@ -220,5 +220,5 @@
       "app/adapter/__init__.py": "9652b34bb39c9af0b205adbf52aaf0ad231fff6c6375ad8ccb618957e1b26b20"
     }
   },
-  "hmac": "6de0c112add5b449804c9f505b59b83d5b51b22d112ceb7b1c8c1cfb0110d4b0"
+  "hmac": "d3f52c5c0b180bf4d7562d561a2a10c2e4e9faa4b6f7991d3690e916b39b8b33"
 }
