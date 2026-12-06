@@ -1704,3 +1704,31 @@ html[data-theme="crisp"] .ambient .orb-c { background: rgba(201,174,255,.28); }
   .main { width: 100%; max-width: 100vw; overflow-x: hidden; }
   .view { max-width: 100%; overflow-x: hidden; }
 }
+
+/* 手机插件卡片：紧凑双列（替代上一版矫枉过正的单列） */
+@media (max-width: 640px) {
+  .pgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+    padding: 10px !important;
+  }
+  .pcard {
+    gap: 8px !important;
+    padding: 12px 11px 10px !important;
+    border-radius: 11px !important;
+  }
+  .pcard-top { gap: 4px; }
+  .pcard-icon { width: 34px !important; height: 34px !important; border-radius: 9px !important; }
+  .pcard-icon svg { width: 17px !important; height: 17px !important; }
+  .pcard-status { font-size: 9px !important; padding: 3px 6px !important; }
+  .pcard-status::before { width: 5px; height: 5px; margin-right: 3px; }
+  .pcard-name { font-size: 12.5px !important; gap: 4px; flex-wrap: wrap; }
+  .pcard-ver { font-size: 9px !important; padding: 1px 5px !important; }
+  .pcard-desc { font-size: 10.5px !important; min-height: 30px !important; -webkit-line-clamp: 2 !important; line-height: 1.45 !important; }
+  .pcard-author { font-size: 9.5px !important; }
+  .pcard-foot { padding-top: 8px !important; margin-top: auto; gap: 5px; flex-wrap: wrap; }
+  .pcard-cat { font-size: 9px !important; padding: 3px 6px !important; }
+  .pcard-actions { gap: 4px !important; width: 100% !important; justify-content: flex-start !important; }
+  .pcard-actions .btn { font-size: 10px !important; padding: 4px 7px !important; }
+  .pcard-dep { font-size: 9px !important; }
+}
