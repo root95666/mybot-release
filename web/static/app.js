@@ -3134,3 +3134,57 @@ loadStatus();
 setInterval(loadStatus, 5000);
 checkOfficialNav();
 connectLive();
+
+/* ------------------------------------------------------------
+   配色主题切换（4 套液态玻璃配色，localStorage 持久化）
+   ------------------------------------------------------------ */
+const THEMES = [
+  { id: "calm",  name: "克制蓝",   desc: "深空蓝 + 蓝青紫，最稳耐看",   sw: ["#070b14", "#6ea8ff", "#4fd8ff"] },
+  { id: "crisp", name: "通透白",   desc: "亮玻璃 + 强高光，苹果原生感", sw: ["#0e1420", "#8ab4ff", "#7ee8ff"] },
+  { id: "neon",  name: "霓虹赛博", desc: "近黑底 + 青紫撞色，最赛博",   sw: ["#05060c", "#7b5cff", "#00f0ff"] },
+  { id: "mint",  name: "极夜青",   desc: "深墨绿 + 单色青，冷静护眼",   sw: ["#050d0c", "#4fd8ff", "#3fe0c0"] },
+];
+const THEME_KEY = "mybot_theme";
+
+function applyTheme(id) {
+  const t = THEMES.find(x => x.id === id) || THEMES[0];
+  document.documentElement.setAttribute("data-theme", t.id);
+  try { localStorage.setItem(THEME_KEY, t.id); } catch (e) {}
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", t.sw[0]);
+}
+
+function openThemePicker() {
+  const cur = document.documentElement.getAttribute("data-theme") || "calm";
+  const cards = THEMES.map(t =>
+    '<button class="theme-card' + (t.id === cur ? " on" : "") + '" data-theme-id="' + t.id + '">' +
+      '<div class="tc-top">' + t.name + '<span class="tc-sw">' +
+        t.sw.map(c => '<i style="background:' + c + '"></i>').join("") + '</span></div>' +
+      '<div class="tc-desc">' + t.desc + '</div>' +
+    '</button>'
+  ).join("");
+  openModal({
+    title: "切换配色主题",
+    body: '<div class="desc">四套主题共用同一套液态玻璃材质，只是配色不同。选择后立即生效并记住你的偏好。</div>' +
+          '<div class="theme-grid">' + cards + '</div>',
+    footer: '<button class="btn" id="theme-close">关闭</button>',
+  });
+  $("#theme-close")?.addEventListener("click", closeModal);
+  document.querySelectorAll(".theme-card").forEach(el => {
+    el.addEventListener("click", () => {
+      applyTheme(el.dataset.themeId);
+      document.querySelectorAll(".theme-card").forEach(x => x.classList.remove("on"));
+      el.classList.add("on");
+      toast("已切换到「" + THEMES.find(t => t.id === el.dataset.themeId).name + "」", "success");
+    });
+  });
+}
+
+// 页面加载时立刻应用（尽早，避免闪白）
+(function initTheme() {
+  let saved = "calm";
+  try { saved = localStorage.getItem(THEME_KEY) || "calm"; } catch (e) {}
+  applyTheme(saved);
+})();
+
+$("#btn-theme-top")?.addEventListener("click", openThemePicker);
