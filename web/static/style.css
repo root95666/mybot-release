@@ -1732,3 +1732,133 @@ html[data-theme="crisp"] .ambient .orb-c { background: rgba(201,174,255,.28); }
   .pcard-actions .btn { font-size: 10px !important; padding: 4px 7px !important; }
   .pcard-dep { font-size: 9px !important; }
 }
+
+/* ============================================================
+   第 5 套主题 · 极光 AURORA（借鉴呆呆面板，浅色玻璃拟态）
+   注意：浅色背景下要反转玻璃逻辑——白色半透明卡片 + 紫描边 +
+   深紫文字，高光改微弱（否则白上白看不出层次）。
+   ============================================================ */
+html[data-theme="aurora"] {
+  color-scheme: light;
+  --bg:#f5f3ff; --bg-elev:#eeebff;
+  --accent:#7c3aed; --accent-2:#0891b2; --accent-soft:rgba(124,58,237,.12);
+  --grad:linear-gradient(135deg,#7c3aed,#0891b2);
+  --green:#059669; --red:#e11d48; --amber:#b45309; --purple:#7c3aed; --cyan:#0891b2;
+  --panel:rgba(255,255,255,.62); --panel-2:rgba(255,255,255,.72); --panel-3:rgba(124,58,237,.09);
+  --line:rgba(91,33,182,.16); --line-soft:rgba(91,33,182,.09);
+  --text:#1a1433; --text-2:#4b4470; --muted:#5f5885; --faint:#8b83a8;
+  --glass-bg:linear-gradient(140deg,rgba(255,255,255,.78),rgba(255,255,255,.58) 60%,rgba(255,255,255,.72));
+  --glass-blur:blur(22px) saturate(150%);
+  --glass-border:1px solid rgba(124,58,237,.22);
+  --glass-inner:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(124,58,237,.06),
+                inset 1px 0 0 rgba(255,255,255,.6),inset -1px 0 0 rgba(124,58,237,.04);
+  --glass-shadow:0 12px 36px rgba(91,33,182,.10),0 0 0 1px rgba(124,58,237,.05);
+  --refl:rgba(124,58,237,.06);
+  --grid-line:rgba(76,29,149,.07);
+  /* 极光四色光球 */
+  --orb-a:#a78bfa; --orb-b:#22d3ee; --orb-c:#f472b6; --orb-d:#818cf8;
+}
+
+/* 极光背景：浅紫底 + 四色大光球 + 细网格 */
+html[data-theme="aurora"] body {
+  background:
+    radial-gradient(ellipse 70% 50% at 6% 0%, rgba(167,139,250,.38), transparent 62%),
+    radial-gradient(ellipse 60% 45% at 100% 8%, rgba(34,211,238,.30), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 50% 100%, rgba(244,114,182,.26), transparent 62%),
+    var(--bg);
+}
+html[data-theme="aurora"] .ambient .orb-a { background: var(--orb-a); opacity:.62; }
+html[data-theme="aurora"] .ambient .orb-b { background: var(--orb-b); opacity:.55; }
+html[data-theme="aurora"] .ambient .orb-c { background: var(--orb-c); opacity:.5; }
+html[data-theme="aurora"] .ambient .orb-a::after { content:""; }
+/* 第四个光球（借用 orb-c 的伪元素位） */
+html[data-theme="aurora"] .ambient::after {
+  content:""; position:absolute; width:min(50vw,500px); height:min(50vw,500px);
+  border-radius:50%; background:var(--orb-d); opacity:.42; filter:blur(88px);
+  right:8%; bottom:-10%; animation:orbDriftC 28s ease-in-out infinite alternate-reverse;
+}
+
+/* 极光玻璃面：白卡 + 紫描边 + 微弱高光（覆盖深色版的高对比规则） */
+html[data-theme="aurora"] .panel,
+html[data-theme="aurora"] .card,
+html[data-theme="aurora"] .stat-card,
+html[data-theme="aurora"] .pcard,
+html[data-theme="aurora"] .set-group,
+html[data-theme="aurora"] .cl-card,
+html[data-theme="aurora"] .changelog-banner,
+html[data-theme="aurora"] .box,
+html[data-theme="aurora"] .mini,
+html[data-theme="aurora"] .modal,
+html[data-theme="aurora"] .login-card,
+html[data-theme="aurora"] .topbar-action,
+html[data-theme="aurora"] .restart-wait-tip {
+  background: var(--glass-bg) !important;
+  border: var(--glass-border) !important;
+  box-shadow: var(--glass-inner), var(--glass-shadow) !important;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--text);
+}
+/* 深色版在这些伪元素上加了白色反射光，浅色下改为紫色微光 */
+html[data-theme="aurora"] .card::before,
+html[data-theme="aurora"] .stat-card::before,
+html[data-theme="aurora"] .panel::before,
+html[data-theme="aurora"] .modal::before,
+html[data-theme="aurora"] .cl-card::before { background: linear-gradient(115deg,transparent 25%,var(--refl) 40%,transparent 58%) !important; }
+
+/* 极光文字与语义色修正 */
+html[data-theme="aurora"] body { color:var(--text); }
+html[data-theme="aurora"] .nav a.on { background:linear-gradient(90deg,rgba(124,58,237,.14),transparent); color:#5b21b6; }
+html[data-theme="aurora"] .btn.primary,
+html[data-theme="aurora"] .btn.danger {
+  background:var(--grad) !important; color:#fff !important;
+  box-shadow:0 6px 18px rgba(124,58,237,.28) !important;
+  border-color:transparent !important;
+}
+html[data-theme="aurora"] .btn { color:var(--text-2); border-color:var(--line); }
+html[data-theme="aurora"] .input,
+html[data-theme="aurora"] .select,
+html[data-theme="aurora"] .textarea {
+  background:rgba(255,255,255,.7) !important; color:var(--text) !important;
+  border-color:var(--line) !important; box-shadow:none !important;
+}
+html[data-theme="aurora"] .input:focus,
+html[data-theme="aurora"] .select:focus { border-color:var(--accent) !important; box-shadow:0 0 0 3px var(--accent-soft) !important; }
+html[data-theme="aurora"] .pcard-status.on { background:rgba(5,150,105,.12); color:var(--green); }
+html[data-theme="aurora"] .tag,
+html[data-theme="aurora"] .badge { background:rgba(124,58,237,.08); color:#5b21b6; border-color:rgba(124,58,237,.2); }
+html[data-theme="aurora"] .topbar { background:rgba(255,255,255,.55); border-bottom-color:rgba(91,33,182,.1); }
+html[data-theme="aurora"] .sidebar { background:linear-gradient(175deg,rgba(255,255,255,.72),rgba(245,243,255,.62)); }
+html[data-theme="aurora"] .feed .row,
+html[data-theme="aurora"] .table .tr,
+html[data-theme="aurora"] .info-item,
+html[data-theme="aurora"] .ev { border-bottom-color:var(--line-soft); }
+html[data-theme="aurora"] .login-page { background:var(--bg); }
+
+/* 极光：修复深色版残留的浅色文字/图标 */
+html[data-theme="aurora"] .brand .brand-name {
+  background: linear-gradient(90deg, #5b21b6, #0891b2) !important;
+  -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important;
+}
+html[data-theme="aurora"] .brand .brand-sub { color: #8b83a8 !important; }
+html[data-theme="aurora"] .sidebar .nav a { color: #4b4470 !important; }
+html[data-theme="aurora"] .sidebar .nav a.on { color: #5b21b6 !important; }
+html[data-theme="aurora"] .sidebar .nav-label,
+html[data-theme="aurora"] .sidebar-foot { color: #8b83a8 !important; }
+html[data-theme="aurora"] .clock,
+html[data-theme="aurora"] .badge { color:#4b4470 !important; background:rgba(255,255,255,.7) !important; border-color:rgba(91,33,182,.18) !important; }
+html[data-theme="aurora"] #view-title { color:#1a1433 !important; }
+html[data-theme="aurora"] .card-value,
+html[data-theme="aurora"] .sc-value,
+html[data-theme="aurora"] .num { color:#1a1433 !important; text-shadow:none !important; }
+html[data-theme="aurora"] .feed .msg-in { color:#7c3aed !important; }
+html[data-theme="aurora"] .feed .msg-out { color:#0891b2 !important; }
+html[data-theme="aurora"] .topbar-action { color:#4b4470 !important; }
+html[data-theme="aurora"] .topbar-action svg { color:#7c3aed !important; }
+html[data-theme="aurora"] .card-label,
+html[data-theme="aurora"] .card-foot { color:#5f5885 !important; }
+html[data-theme="aurora"] .pcard-desc,
+html[data-theme="aurora"] .pcard-author,
+html[data-theme="aurora"] .sub { color:#5f5885 !important; }
+html[data-theme="aurora"] .hint { color:#5f5885 !important; }
+html[data-theme="aurora"] .login-card h1 span { background:var(--grad) !important; -webkit-background-clip:text !important; background-clip:text !important; color:transparent !important; }
