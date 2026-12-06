@@ -2502,6 +2502,76 @@ async function saveSettingsGrid(scopeSel, btn, reloadFn) {
 $("#btn-settings-save")?.addEventListener("click", () =>
   saveSettingsGrid("#settings-body", $("#btn-settings-save"), loadSettings));
 
+/* 重启服务：二次确认 + 等待重启 */
+function confirmRestart() {
+  openModal({
+    title: "确认重启服务",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>',
+    body:
+      '<div class="desc">重启会让 <b>MyBot 服务</b> 短暂中断（约 10 秒），期间机器人与面板均不可用。</div>' +
+      '<ul class="set-restart-list">' +
+        '<li>未保存的设置请先点「保存设置」，否则会丢失</li>' +
+        '<li>数据不会丢失，重启后自动恢复</li>' +
+        '<li>若你不是用 Docker 部署，可能不会自动拉起</li>' +
+      '</ul>' +
+      '<div class="uninstall-warn">确定现在重启吗？</div>',
+    footer: '<button class="btn" id="restart-cancel">取消</button>' +
+            '<button class="btn danger" id="restart-go">确认重启</button>',
+  });
+  $("#restart-cancel")?.addEventListener("click", closeModal);
+  $("#restart-go")?.addEventListener("click", doRestart);
+}
+
+async function doRestart() {
+  const btn = $("#restart-go");
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> 正在重启…'; }
+  try {
+    const r = await api("/api/restart", { method: "POST" });
+    closeModal();
+    if (r.restarting) {
+      toast("服务已开始重启，正在等待恢复…", "warning");
+      waitForRestart();
+    } else {
+      toast(r.message || "当前环境不支持自动重启", "warning");
+    }
+  } catch (e) {
+    // 进程可能在响应返回前就退出了，视为重启成功
+    closeModal();
+    toast("连接已中断，服务可能正在重启", "warning");
+    waitForRestart();
+  }
+}
+
+function waitForRestart() {
+  let tries = 0;
+  const tip = $("#restart-wait-tip");
+  if (tip) tip.remove();
+  const box = document.createElement("div");
+  box.id = "restart-wait-tip";
+  box.className = "restart-wait-tip";
+  box.innerHTML = '<span class="spinner"></span> 服务重启中，请稍候…';
+  document.body.appendChild(box);
+  const timer = setInterval(async () => {
+    tries++;
+    try {
+      const r = await fetch("/health", { cache: "no-store" });
+      if (r.ok) {
+        clearInterval(timer);
+        box.remove();
+        toast("服务已恢复，正在刷新页面…", "success");
+        setTimeout(() => location.reload(), 600);
+      }
+    } catch (e) { /* 还没起来，继续等 */ }
+    if (tries > 90) {
+      clearInterval(timer);
+      box.innerHTML = "重启超时，请手动刷新页面或检查容器状态";
+    }
+  }, 1000);
+}
+
+$("#btn-service-restart")?.addEventListener("click", confirmRestart);
+$("#btn-restart-top")?.addEventListener("click", confirmRestart);
+
 /* ------------------------------------------------------------
    数据统计（纯前端 SVG / CSS 图表，零依赖）
    ------------------------------------------------------------ */
