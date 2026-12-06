@@ -3143,6 +3143,7 @@ const THEMES = [
   { id: "crisp", name: "通透白",   desc: "亮玻璃 + 强高光，苹果原生感", sw: ["#0e1420", "#8ab4ff", "#7ee8ff"] },
   { id: "neon",  name: "霓虹赛博", desc: "近黑底 + 青紫撞色，最赛博",   sw: ["#05060c", "#7b5cff", "#00f0ff"] },
   { id: "mint",  name: "极夜青",   desc: "深墨绿 + 单色青，冷静护眼",   sw: ["#050d0c", "#4fd8ff", "#3fe0c0"] },
+  { id: "aurora", name: "极光 ✦",  desc: "浅紫粉青渐变 + 白色玻璃（借鉴呆呆面板）", sw: ["#f5f3ff", "#a78bfa", "#22d3ee"] },
 ];
 const THEME_KEY = "mybot_theme";
 
@@ -3165,7 +3166,7 @@ function openThemePicker() {
   ).join("");
   openModal({
     title: "切换配色主题",
-    body: '<div class="desc">四套主题共用同一套液态玻璃材质，只是配色不同。选择后立即生效并记住你的偏好。</div>' +
+    body: '<div class="desc">五套主题共用同一套液态玻璃材质，只是配色不同。选择后立即生效并记住你的偏好。</div>' +
           '<div class="theme-grid">' + cards + '</div>',
     footer: '<button class="btn" id="theme-close">关闭</button>',
   });
