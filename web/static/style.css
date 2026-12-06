@@ -1351,3 +1351,134 @@ body::before {
 
 /* 降低动画幅度，保持"冷静"的赛博感 */
 .view.active { animation: viewIn .26s var(--ease); }
+
+/* ============================================================
+   视觉增强 v2 — 高可见度玻璃（手机端也看得出来）
+   上一版靠 backdrop-filter，在手机深色屏上太含蓄。
+   这一版用「亮边框 + 顶部霓虹光带 + 辉光」保证对比度，
+   不依赖模糊也能一眼看出变化，同时不堆高饱和色块。
+   ============================================================ */
+
+.changelog-banner {
+  background: linear-gradient(135deg, rgba(42,60,98,.86), rgba(20,30,52,.74)) !important;
+  border: 1px solid rgba(135,185,255,.32) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.14),
+    inset 0 0 0 1px rgba(255,255,255,.03),
+    0 14px 34px rgba(0,0,0,.36),
+    0 0 34px rgba(79,216,255,.09) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  backdrop-filter: blur(16px) saturate(145%);
+  position: relative; overflow: hidden;
+}
+.changelog-banner::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(115deg, transparent 40%, rgba(160,205,255,.07) 50%, transparent 60%);
+  pointer-events: none;
+}
+.changelog-banner .cb-icon {
+  background: linear-gradient(135deg, rgba(110,168,255,.34), rgba(79,216,255,.16)) !important;
+  border: 1px solid rgba(140,190,255,.4) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 6px 18px rgba(79,216,255,.24) !important;
+  color: #bfe2ff !important;
+}
+.changelog-banner .cb-title { color: #eaf4ff; }
+
+/* 时间线卡片：玻璃 + 顶部霓虹光带 */
+.cl-card {
+  background: linear-gradient(150deg, rgba(34,48,78,.8), rgba(16,24,42,.72)) !important;
+  border: 1px solid rgba(135,180,245,.22) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.1),
+    0 12px 30px rgba(0,0,0,.34) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  position: relative; overflow: hidden;
+}
+.cl-card::before {
+  content: ""; position: absolute; top: 0; left: 8%; right: 8%; height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(110,168,255,.65), rgba(79,216,255,.4), transparent);
+  pointer-events: none;
+}
+.cl-item.is-current .cl-card {
+  background: linear-gradient(150deg, rgba(50,72,116,.82), rgba(20,32,56,.76)) !important;
+  border-color: rgba(120,180,255,.52) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    0 16px 38px rgba(0,0,0,.42),
+    0 0 28px rgba(79,216,255,.15) !important;
+}
+.cl-ver { color: #c3e0ff; text-shadow: 0 0 14px rgba(110,168,255,.45); }
+.cl-rail::before { background: linear-gradient(180deg, rgba(110,168,255,.55), rgba(79,216,255,.14)) !important; }
+.cl-dot.cur { box-shadow: 0 0 0 4px rgba(110,168,255,.18), 0 0 14px rgba(79,216,255,.75) !important; }
+.cl-points li::marker { color: #7fc4ff; }
+.cl-tag, .cl-badge { border-color: rgba(120,180,255,.35) !important; }
+
+/* 全局卡片边框提亮：让玻璃在手机上也清晰 */
+.panel, .card, .stat-card, .pcard {
+  border-color: rgba(140,180,240,.24) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.11),
+    0 14px 38px rgba(0,0,0,.34),
+    0 0 22px rgba(79,216,255,.045) !important;
+}
+.stat-card .val, .stat-card .number { text-shadow: 0 0 18px rgba(110,168,255,.35); }
+
+/* 手机端：进一步提高对比，避免玻璃"糊成一片" */
+@media (max-width: 640px) {
+  .panel, .card, .stat-card, .pcard, .cl-card, .changelog-banner {
+    border-color: rgba(150,195,255,.3) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.14),
+      0 10px 26px rgba(0,0,0,.4) !important;
+  }
+  .cl-card::before, .panel::before { height: 2px; }
+}
+
+/* 重启服务：危险按钮 + 等待遮罩 */
+.btn.danger {
+  background: linear-gradient(135deg, rgba(255,122,148,.9), rgba(255,90,120,.8));
+  border-color: rgba(255,122,148,.5);
+  color: #1a0810;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(255,122,148,.28), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.btn.danger:hover { background: linear-gradient(135deg, rgba(255,145,168,.95), rgba(255,105,135,.9)); }
+.btn.danger:disabled { opacity: .6; cursor: not-allowed; }
+.restart-wait-tip {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  z-index: 9999;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  box-shadow: var(--glass-inner), var(--glass-shadow);
+  border-radius: var(--r);
+  padding: 18px 28px;
+  font-size: 14px; font-weight: 600; color: var(--text);
+  display: flex; align-items: center; gap: 12px;
+}
+
+/* 顶栏重启按钮（对标 autMan 右上角重启） */
+.topbar-spacer { flex: 1; }
+.topbar-action {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(30, 42, 68, .5);
+  border: 1px solid rgba(150, 185, 245, .18);
+  border-radius: var(--r-sm);
+  color: var(--text-2);
+  font-size: 12px; font-weight: 600;
+  padding: 7px 12px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  transition: background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease);
+}
+.topbar-action svg { width: 15px; height: 15px; }
+.topbar-action:hover {
+  background: rgba(255, 122, 148, .14);
+  border-color: rgba(255, 122, 148, .4);
+  color: #ffb3c2;
+}
+@media (max-width: 640px) {
+  .topbar-action span { display: none; }
+  .topbar-action { padding: 7px 9px; }
+}
