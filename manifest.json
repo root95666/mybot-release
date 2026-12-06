@@ -9,190 +9,190 @@
         "name": "app.adapter.base",
         "file": "app.adapter.base.enc",
         "kind": "native",
-        "sha256": "2b4657b1a57e4c31e731aa2bd5acaa0ee639766ec9c9908bd7487b031dd8bd35",
+        "sha256": "57b1217baa1aa93c4c00e680b158959d6c4099e970015a9cd8c89d4da5fb7dc8",
         "size": 152309
       },
       {
         "name": "app.adapter.qq",
         "file": "app.adapter.qq.enc",
         "kind": "native",
-        "sha256": "4390969de023e48963995433347e25c1489da34bb28fc5a5c8074b6f58540aff",
+        "sha256": "e42575a683ac0463809df9cd98372e402db6f5c4beb740aa8f01bec950d64e6b",
         "size": 97429
       },
       {
         "name": "app.adapter.wechat",
         "file": "app.adapter.wechat.enc",
         "kind": "native",
-        "sha256": "47ba5b1e713635c94ea63d346aacb4b1130e4fe752d2e8c813af757db899abdc",
+        "sha256": "b9b0a7b1c66f78083a66e9c5ba2f0cc315e1c856d2d95952fb9d697cd3879ecb",
         "size": 97421
       },
       {
         "name": "app.auth",
         "file": "app.auth.enc",
         "kind": "native",
-        "sha256": "461bbc3fbd53e6299a736a0b53ef3f4d8012b2e5ca7bab705bcc949fe7716732",
+        "sha256": "382530f28769f0cd6abd49051d35a00ab2f5c877477ab5199286127d690b53b9",
         "size": 111917
       },
       {
         "name": "app.backup",
         "file": "app.backup.enc",
         "kind": "native",
-        "sha256": "80cdfc976b4ee8a5521a84f5f6c590d62d91a7c8b6b70813028498f53655f625",
+        "sha256": "18da50cb8ac19891604c345d602dedeec340980e52ad0a7f9af241386040383e",
         "size": 105269
       },
       {
         "name": "app.bus",
         "file": "app.bus.enc",
         "kind": "native",
-        "sha256": "73c0d631d866bbbfc81766484780fa5048dc520d78ed7e5dcff35b3ac685dedc",
+        "sha256": "7179450867eb2b8d6b0f07e640ae769a5e77c82a8bc6aa8b45b8483ff4dfd9aa",
         "size": 57901
       },
       {
         "name": "app.center",
         "file": "app.center.enc",
         "kind": "native",
-        "sha256": "986fc5af4a5872bec14579ce329633d4d8fdeb1b302711f9ca7c26816107af45",
+        "sha256": "e9665e042c51a19e15141e6912e077bb14682e3b76ae6742603c8c9711c20206",
         "size": 101045
       },
       {
         "name": "app.changelog",
         "file": "app.changelog.enc",
         "kind": "native",
-        "sha256": "0e16d73ba915d68479d4f2622aad270b8da0b0f76260564cbb1d1409747a3ceb",
+        "sha256": "77780fab413fbd8108baef67e6d5eb047b62bd39847d3eb1cb30c874fa59b049",
         "size": 61805
       },
       {
         "name": "app.cloud_store",
         "file": "app.cloud_store.enc",
         "kind": "native",
-        "sha256": "7064255745452aa7e53b52db6f85aeaa9333ac5193a3f55fcc7ef1578b6edabd",
+        "sha256": "0325951e25453996f38657dc4e069fd11b8fca063b65ed8760726b78c0fda737",
         "size": 255477
       },
       {
         "name": "app.config",
         "file": "app.config.enc",
         "kind": "native",
-        "sha256": "42edb2cd8e5140a5d852511ae181af96d6886b72fe93acafe1a7e07d05457bf6",
+        "sha256": "3acecf59e05a84bd11687c87faa1e2cf990f1d9bceb4b5d94e14e8db21230c32",
         "size": 52101
       },
       {
         "name": "app.drafts",
         "file": "app.drafts.enc",
         "kind": "native",
-        "sha256": "f90d347a94f0848f7b6293b50e620d6d94709a6bebebc8c3f33d034d99b77175",
+        "sha256": "5055ae0e38048fa3577f12830eb4d4166ee2d9eaeff5373df10644c64a85fdd8",
         "size": 74445
       },
       {
         "name": "app.image_host",
         "file": "app.image_host.enc",
         "kind": "native",
-        "sha256": "a5dcda6c593e7c17eb2cc7d0134fdc5b3ded84017832d82cb89e5bcce064af0d",
+        "sha256": "4d2e6059dc882f7753df14898aeadbcc3566480c1f400a3b89082a4a3352a62e",
         "size": 246037
       },
       {
         "name": "app.message",
         "file": "app.message.enc",
         "kind": "native",
-        "sha256": "96dbcf3e8d2fcd324bdb4a84d362790e871200e4196931f58e55f3f3868315ab",
+        "sha256": "75a32bcf93abf64e9f956e34e0622441b4c4acf2c336d3db8545c9f3d717c925",
         "size": 158125
       },
       {
         "name": "app.official",
         "file": "app.official.enc",
         "kind": "native",
-        "sha256": "9d2c4bdee2793dc6d8c5e4b75155195dd2ce8a875db9994e6503d328528ef44d",
+        "sha256": "5096e95112ceec4c902f76fb66edc30d06ce466085f317476f2827d20a2f01bb",
         "size": 78477
       },
       {
         "name": "app.onebot",
         "file": "app.onebot.enc",
         "kind": "native",
-        "sha256": "519e45e2f63d4856d6e5884a2efe735754196fef93432d2763aaae8b0802bd93",
+        "sha256": "cf3743b10d1724f4492bb76f92948ad62b8413fe5a5f915eba40de7dadf92d11",
         "size": 195381
       },
       {
         "name": "app.panels",
         "file": "app.panels.enc",
         "kind": "native",
-        "sha256": "6fae59d78f3990bb9f8075477c568d7de44770b3e909e5d26599bd7df98d72e7",
+        "sha256": "6cdeabed1fa323944ea76f37b8eb2df91a771d9edddb561e713a452da78be7ae",
         "size": 554581
       },
       {
         "name": "app.plugin_base",
         "file": "app.plugin_base.enc",
         "kind": "native",
-        "sha256": "2dd76153ed50efd0770fc87d879e5bcc7a359ebece7b748f18affc3a581a49ec",
+        "sha256": "67b0997623e1f37ef6d4167f2fc2819388385c6002ec6273e119a1d8b1c957b0",
         "size": 160501
       },
       {
         "name": "app.plugin_manager",
         "file": "app.plugin_manager.enc",
         "kind": "native",
-        "sha256": "b0fe7a259f8ed31afd7a309f14d79648cec017b6d497641127544fd3e1d2272c",
+        "sha256": "c0278dc649735ead32550927cbb65973223546b8e0672a5da05c890471e4786e",
         "size": 586517
       },
       {
         "name": "app.plugin_meta",
         "file": "app.plugin_meta.enc",
         "kind": "native",
-        "sha256": "4b98fb1adb4e6f97e1e2a6233b1ff86522fdcb42f4994a5bc9ea92501199b4a5",
+        "sha256": "6d598618ece136b376024accb1251518cf670b351a8eff58e2ae0f59297c95ac",
         "size": 274573
       },
       {
         "name": "app.publish",
         "file": "app.publish.enc",
         "kind": "native",
-        "sha256": "8407ccebc36131ae54363fc1693f02f0ddcb89392ad292b78d20d543ae6df5f4",
+        "sha256": "ae29396a6cb071305c59cf8725fc2dd7b30092a02087e6cd8e195eb8cc72e564",
         "size": 90765
       },
       {
         "name": "app.qq_config",
         "file": "app.qq_config.enc",
         "kind": "native",
-        "sha256": "f833b42cec5c5fbbfb5650a2c3a36d4e9f6b80601fbddabd820dde0b1e5ef2b9",
+        "sha256": "f92611d2c218afe317426035d940719274562352353f24afa93d2eba09a3a94c",
         "size": 183093
       },
       {
         "name": "app.scheduler",
         "file": "app.scheduler.enc",
         "kind": "native",
-        "sha256": "8622ae00b4a03a5bf4d4843b0ec316139fb7df323a5923a209e32cb06c05f117",
+        "sha256": "33a0bc000a366247beebe3e0e6bde79d46351e41195491b7fb911085b5f269e3",
         "size": 242709
       },
       {
         "name": "app.settings",
         "file": "app.settings.enc",
         "kind": "native",
-        "sha256": "71aa9154120d3c75132aef1a4196e59a22438b316b6d7e3a87a8d0c91ce603bb",
+        "sha256": "d2cfcc71df48010368f5ec7b40746bc7ba6b1dc5ec965b150082919d810eba04",
         "size": 151381
       },
       {
         "name": "app.store",
         "file": "app.store.enc",
         "kind": "native",
-        "sha256": "fae8fa361f51f4eec2997c2190841ccca35c24a18726a0fb0fbe98310b4a4403",
+        "sha256": "2611c3a7caecf34003c452fdd47a1382a176d1cadb172ecccc37f9a1bafbee07",
         "size": 764853
       },
       {
         "name": "app.users",
         "file": "app.users.enc",
         "kind": "native",
-        "sha256": "5820f5ff10fc59a13ae2ce1560c95e5852c258fe29097fa8c0b9648f5aae2107",
+        "sha256": "9d89660f7b20e99ed349a6d8a1520afd0373311e2fbabf58b9c9b9d5abac9c41",
         "size": 109333
       },
       {
         "name": "app.webhook",
         "file": "app.webhook.enc",
         "kind": "native",
-        "sha256": "0bfece27268538177cd5915924dd71b6413a2f2a89ad2b11e963b79842bceafe",
+        "sha256": "df10bf2f728876af8b8516c014e7744fb787b2cba5dfb147ae0fc59a3b80815e",
         "size": 109453
       },
       {
         "name": "app.main",
         "file": "app.main.enc",
         "kind": "code",
-        "sha256": "3dcd4905b512597dfae44afa1df54eda41939e14ca9ee9db37908f80f94f104d",
-        "size": 140696
+        "sha256": "0d0183c5e326aa6dfd0c9c680e2849ec4f2f22b255c7358d09f46c3a5f95158d",
+        "size": 141498
       }
     ],
     "peripheral": {
@@ -208,9 +208,9 @@
         "plugins/welcome.py": "1dcadc2c9fa92db99c451371ce58d5cfac14e45bce0d7f1ce66126bdfb2bf97b"
       },
       "web": {
-        "web/index.html": "e6202b154379bd15774b16932d6ff993f9e2583012b2724c4709e90606deea46",
-        "web/register.html": "32b0559e1810487a2e1c972508e1bd018d83d276fc0fb4a9e61c9dd66a0b3c9b",
-        "web/login.html": "24967dfc491e2b8f6eea554b50d2d11bc721717c5a1712817b568ee1bbdd677d",
+        "web/index.html": "dc44ecf7d8b9fe04d81af729cda36ef9b119a46756cefbf0496cfcee0c0ca728",
+        "web/login.html": "141b754b5ce42b8a3a44b7147cb2351ca632af9991f65d7e42fb43ed4265adc6",
+        "web/register.html": "1869b8832adafb9655c4d818d41faae2e47c7dac38a9c211dc9f47f208e756a8",
         "web/static/app.js": "afb4b71ad13a02737e61f84d749a93382bc52c2fbad4e18b2b2efa3781607ec1",
         "web/static/style.css": "bc9dafdfb56c2fbcaa55dbf33f18e97d2e094c9c6b96377d048c2e3d4d451179"
       }
@@ -220,5 +220,5 @@
       "app/adapter/__init__.py": "9652b34bb39c9af0b205adbf52aaf0ad231fff6c6375ad8ccb618957e1b26b20"
     }
   },
-  "hmac": "5130007ceda9bb49a544d41bd50d9d7cfa5b5de8ff6cd26e4c1c10f486691d57"
+  "hmac": "918807de21a8cbaa595afbaa38881468e430531a9db954d96e3da8314428d1b5"
 }
