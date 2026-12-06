@@ -208,11 +208,11 @@
         "plugins/welcome.py": "1dcadc2c9fa92db99c451371ce58d5cfac14e45bce0d7f1ce66126bdfb2bf97b"
       },
       "web": {
-        "web/index.html": "dc44ecf7d8b9fe04d81af729cda36ef9b119a46756cefbf0496cfcee0c0ca728",
-        "web/login.html": "141b754b5ce42b8a3a44b7147cb2351ca632af9991f65d7e42fb43ed4265adc6",
-        "web/register.html": "1869b8832adafb9655c4d818d41faae2e47c7dac38a9c211dc9f47f208e756a8",
+        "web/index.html": "d7d6e37ce56814a15b48f64184247af4cda69d2a5a4aeab46e59e4994507e392",
+        "web/register.html": "1762ea2987cf475b84d2aff77d2029e729e2915314a341e35a78eb0d4bb4bc3f",
+        "web/login.html": "7b810b7d9862caa272bc7737a41b39fd5ec5d911a56c02cae183098f8e0af476",
         "web/static/app.js": "afb4b71ad13a02737e61f84d749a93382bc52c2fbad4e18b2b2efa3781607ec1",
-        "web/static/style.css": "bc9dafdfb56c2fbcaa55dbf33f18e97d2e094c9c6b96377d048c2e3d4d451179"
+        "web/static/style.css": "8efcad94e784dd2babc8c2d8bd01ec66036df21404f6ae7ee4699f96a084cd40"
       }
     },
     "core_plain": {
@@ -220,5 +220,5 @@
       "app/adapter/__init__.py": "9652b34bb39c9af0b205adbf52aaf0ad231fff6c6375ad8ccb618957e1b26b20"
     }
   },
-  "hmac": "918807de21a8cbaa595afbaa38881468e430531a9db954d96e3da8314428d1b5"
+  "hmac": "dc91a06c9752121afbc5793700aee53af3f3faad31b3121784e1380ece987024"
 }
