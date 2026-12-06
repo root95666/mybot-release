@@ -1598,3 +1598,87 @@ body::after {
 .theme-card .tc-sw i{width:14px;height:14px;border-radius:5px;display:block;border:1px solid rgba(255,255,255,.25)}
 .theme-card .tc-desc{font-size:10.5px;color:var(--muted);line-height:1.5}
 @media(max-width:640px){.theme-grid{grid-template-columns:1fr}}
+
+/* ============================================================
+   液态玻璃氛围层 — 真正的大光球（设计稿灵魂）
+   之前 body::after 的 radial-gradient 被 .layout 盖住，只剩边角。
+   改为独立 DOM 元素置于内容下层，固定尺寸 + blur，卡片 backdrop-filter 折射它们。
+   ============================================================ */
+body::after { display: none !important; }
+
+.ambient {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+}
+.ambient .orb {
+  position: absolute; display: block; border-radius: 50%;
+  filter: blur(80px); -webkit-filter: blur(80px); opacity: .95;
+  will-change: transform;
+}
+.ambient .orb-a {
+  width: min(62vw, 620px); height: min(62vw, 620px);
+  background: var(--orb1); top: -14%; left: -8%;
+  animation: orbDriftA 22s ease-in-out infinite alternate;
+}
+.ambient .orb-b {
+  width: min(55vw, 540px); height: min(55vw, 540px);
+  background: var(--orb2); top: 18%; right: -12%;
+  animation: orbDriftB 27s ease-in-out infinite alternate;
+}
+.ambient .orb-c {
+  width: min(66vw, 660px); height: min(66vw, 660px);
+  background: var(--orb3); bottom: -24%; left: 22%;
+  animation: orbDriftC 31s ease-in-out infinite alternate;
+}
+@keyframes orbDriftA { to { transform: translate(14vw, 10vh) scale(1.18); } }
+@keyframes orbDriftB { to { transform: translate(-12vw, -8vh) scale(1.12); } }
+@keyframes orbDriftC { to { transform: translate(-8vw, -12vh) scale(1.15); } }
+
+/* 主内容层背景透明，让光斑透上来（原来 body 渐变保留在 body 上） */
+.layout, .main, .view { background: transparent !important; }
+
+/* 卡片玻璃：加强斜向反射光带，让折射更明显 */
+.card, .panel, .stat-card, .pcard, .set-group, .cl-card, .changelog-banner,
+.info-list, .box, .mini {
+  position: relative;
+}
+.card::before, .stat-card::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(115deg,
+    rgba(255,255,255,.02) 0%, var(--refl) 28%, rgba(255,255,255,.03) 40%,
+    transparent 58%, transparent 100%);
+}
+.card > *, .stat-card > * { position: relative; z-index: 1; }
+
+/* 侧栏底部也透一点光，避免死黑 */
+.sidebar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40%;
+  background: linear-gradient(0deg, var(--orb2), transparent);
+  opacity: .35; pointer-events: none; z-index: 0;
+}
+
+/* 氛围增强：提高光斑亮度与玻璃通透度，逼近设计稿质感 */
+.ambient .orb { opacity: 1; filter: blur(64px) brightness(1.35); -webkit-filter: blur(64px) brightness(1.35); }
+.ambient .orb-a { background: color-mix(in srgb, var(--orb1) 190%, transparent); }
+.ambient .orb-b { background: color-mix(in srgb, var(--orb2) 190%, transparent); }
+.ambient .orb-c { background: color-mix(in srgb, var(--orb3) 190%, transparent); }
+.card, .stat-card, .pcard, .panel, .set-group, .cl-card {
+  background: linear-gradient(150deg, rgba(255,255,255,.10), rgba(255,255,255,.02) 55%, rgba(255,255,255,.07)) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(190%);
+  backdrop-filter: blur(14px) saturate(190%);
+}
+
+/* 修正：移除 color-mix/brightness（部分浏览器不支持导致光斑变淡），用直白的高亮光球 */
+.ambient .orb { opacity: 1; filter: blur(70px); -webkit-filter: blur(70px); }
+.ambient .orb-a { background: rgba(95,120,255,.55); }
+.ambient .orb-b { background: rgba(95,224,255,.42); }
+.ambient .orb-c { background: rgba(168,120,255,.48); }
+html[data-theme="neon"] .ambient .orb-a { background: rgba(0,240,255,.5); }
+html[data-theme="neon"] .ambient .orb-b { background: rgba(123,92,255,.55); }
+html[data-theme="neon"] .ambient .orb-c { background: rgba(255,79,216,.4); }
+html[data-theme="mint"] .ambient .orb-a { background: rgba(63,224,192,.48); }
+html[data-theme="mint"] .ambient .orb-b { background: rgba(79,216,255,.4); }
+html[data-theme="mint"] .ambient .orb-c { background: rgba(126,240,200,.42); }
+html[data-theme="crisp"] .ambient .orb-a { background: rgba(120,160,255,.6); }
+html[data-theme="crisp"] .ambient .orb-b { background: rgba(126,232,255,.5); }
+html[data-theme="crisp"] .ambient .orb-c { background: rgba(201,174,255,.5); }
