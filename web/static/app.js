@@ -465,11 +465,14 @@ function renderPluginCards() {
         (p.author ? '<div class="pcard-author">作者 ' + esc(p.author) + '</div>' : "") +
         '<div class="pcard-foot">' +
           '<span class="pcard-cat">' + esc(m.cat) + '</span>' + depTag +
-          '<div class="pcard-actions">' + cfgBtn + scopeBtn + healthBtn + srcBtn + uninstBtn +
-            '<label class="switch" title="' + (p.enabled ? "停用" : "启用") + '">' +
-              '<input type="checkbox" data-plugin="' + esc(p.name) + '"' + (p.enabled ? " checked" : "") + ">" +
-              '<span class="slider"></span>' +
-            '</label>' +
+          '<div class="pcard-actions">' +
+            '<div class="pcard-act-row">' + cfgBtn + scopeBtn + healthBtn + '</div>' +
+            '<div class="pcard-act-row">' + srcBtn + uninstBtn +
+              '<label class="switch" title="' + (p.enabled ? "停用" : "启用") + '">' +
+                '<input type="checkbox" data-plugin="' + esc(p.name) + '"' + (p.enabled ? " checked" : "") + ">" +
+                '<span class="slider"></span>' +
+              '</label>' +
+            '</div>' +
           '</div>' +
         '</div>' +
       '</div>';
